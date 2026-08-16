@@ -17,6 +17,11 @@ dist
 dist-ssr
 
 # =========================
+# Supabase local temporário
+# =========================
+supabase/.temp/
+
+# =========================
 # Environment variables (CRÍTICO)
 # =========================
 .env

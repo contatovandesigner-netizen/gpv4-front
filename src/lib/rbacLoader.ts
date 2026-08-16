@@ -34,7 +34,7 @@ export async function loadRbacSnapshot(): Promise<RbacSnapshot> {
     await Promise.all([
       supabase
         .from("users_profile")
-        .select("*")
+        .select("user_id,full_name,created_at")
         .eq("user_id", userId)
         .single(),
 

@@ -1,68 +1,259 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+  /* Fundo interno (verde do Lovable) */
+  --bg-0: #071a18;
+  --bg-1: #0b2421;
+  --bg-2: #0d2a26;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  /* Painel */
+  --panel: rgba(6, 18, 17, 0.72);
+  --panel-border: rgba(205, 160, 40, 0.25);
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Cores de texto (hierarquia) */
+  --title: #d3a028;
+  --text: #f2f2f2;
+  --muted: #b8b8b8;
+
+  /* Inputs/botões */
+  --stroke: rgba(205, 160, 40, 0.35);
+  --stroke-strong: rgba(205, 160, 40, 0.6);
+
+  /* Layout */
+  --radius: 22px;
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+/*
+ * Responsividade global do GPV4.
+ * O desktop permanece como foi projetado; em tablet e celular, qualquer
+ * página ou módulo passa a respeitar a largura real da tela.
+ */
+.gp-app-responsive {
+  width: 100%;
+  min-width: 0;
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.gp-app-responsive img,
+.gp-app-responsive video,
+.gp-app-responsive iframe,
+.gp-app-responsive canvas,
+.gp-app-responsive svg {
+  max-width: 100%;
 }
 
+@media (max-width: 860px) {
+  html,
+  body,
+  #root,
+  .gp-app-responsive {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+
+  .gp-app-responsive > *,
+  .gp-app-responsive main,
+  .gp-app-responsive section,
+  .gp-app-responsive article,
+  .gp-app-responsive header,
+  .gp-app-responsive nav,
+  .gp-app-responsive form,
+  .gp-app-responsive div {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  /* Grades definidas dentro dos módulos viram uma coluna no tablet. */
+  .gp-app-responsive [style*="grid-template-columns"],
+  .gp-app-responsive [style*="gridTemplateColumns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .gp-app-responsive h1 {
+    max-width: 100%;
+    font-size: clamp(1.85rem, 7vw, 2.55rem) !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere;
+  }
+
+  .gp-app-responsive h2,
+  .gp-app-responsive h3,
+  .gp-app-responsive p,
+  .gp-app-responsive span,
+  .gp-app-responsive strong,
+  .gp-app-responsive small,
+  .gp-app-responsive a,
+  .gp-app-responsive button {
+    overflow-wrap: anywhere;
+  }
+
+  .gp-app-responsive input,
+  .gp-app-responsive select,
+  .gp-app-responsive textarea,
+  .gp-app-responsive button {
+    max-width: 100%;
+  }
+
+  .gp-app-responsive table {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .gp-app-responsive main,
+  .gp-app-responsive > div {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .gp-app-responsive section,
+  .gp-app-responsive article,
+  .gp-app-responsive header {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    border-radius: 16px !important;
+  }
+
+  .gp-app-responsive input,
+  .gp-app-responsive select,
+  .gp-app-responsive textarea {
+    width: 100%;
+    min-width: 0 !important;
+    font-size: 16px !important;
+  }
+
+  .gp-app-responsive button,
+  .gp-app-responsive a[role="button"] {
+    min-height: 44px;
+    white-space: normal !important;
+  }
+
+  .gp-app-responsive [style*="min-width"] {
+    min-width: 0 !important;
+  }
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(1200px 600px at 50% 40%, var(--bg-2), var(--bg-0));
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--bg-0);
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue",
+    Arial, "Noto Sans", "Liberation Sans", sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+  isolation: isolate;
+}
+
+/* Títulos */
+h1,
+h2,
+h3 {
+  color: var(--title);
+  letter-spacing: 0.2px;
+  margin: 0 0 12px 0;
+}
+
+/* Texto padrão */
+p,
+li,
+label,
+td,
+th,
+small,
+span,
+div {
+  color: var(--text);
+}
+
+/* Texto secundário */
+.muted {
+  color: var(--muted) !important;
+}
+
+/* Links */
+a {
+  color: var(--title);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  color: var(--title);
+  font-weight: 700;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(205, 160, 40, 0.25);
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(205, 160, 40, 0.12);
+}
+
+/* Inputs */
+input,
+select,
+textarea {
+  width: 100%;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--stroke-strong);
+  box-shadow: 0 0 0 3px rgba(205, 160, 40, 0.15);
+}
+
+/* Botões */
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  color: var(--title);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--stroke-strong);
+  border-radius: 10px;
+  padding: 10px 14px;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+button:hover {
+  border-color: rgba(205, 160, 40, 0.85);
 }
